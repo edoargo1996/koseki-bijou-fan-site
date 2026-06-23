@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koseki Bijou 💎 The Jewel of Emotions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Cinzel:wght@500;700;900&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --purple-deep:   #2D0A4E;
+    --purple-dark:   #4C1D95;
+    --purple-mid:    #7C3AED;
+    --purple-light:  #A78BFA;
+    --magenta:       #D946B6;
+    --magenta-light: #F472D6;
+    --pink:          #EC4899;
+    --pink-soft:     #FBCFE8;
+    --green-accent:  #10B981;
+    --green-light:   #6EE7B7;
+    --gold:          #FBBF24;
+    --silver:        #E2E8F0;
+    --bg:            #1A0826;
+    --bg-grad-top:   #2D0A4E;
+    --bg-grad-bot:   #0F0518;
+    --card-bg:       rgba(124, 58, 237, 0.12);
+    --card-border:   rgba(167, 139, 250, 0.3);
+    --text:          #F3E8FF;
+    --text-dim:      #C4B5FD;
+    --text-muted:    #9F7AEA;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ── Sparkle particles ── */
+.sparkle-layer {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+.sparkle {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: var(--silver);
+    border-radius: 50%;
+    opacity: 0;
+    animation: sparkleAnim var(--dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    box-shadow: 0 0 6px var(--silver), 0 0 12px var(--purple-light);
+}
+@keyframes sparkleAnim {
+    0%, 100% { opacity: 0; transform: scale(0) translateY(0); }
+    50% { opacity: 0.8; transform: scale(1) translateY(-20px); }
+}
+
+/* ── Nav ── */
+nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(15, 5, 24, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 0.7rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+nav .logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--magenta-light);
+    text-shadow: 0 0 10px rgba(217, 70, 182, 0.5);
+    cursor: pointer;
+}
+nav .logo span { color: var(--gold); }
+nav ul {
+    display: flex;
+    gap: 1.8rem;
+    list-style: none;
+}
+nav ul a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+}
+nav ul a:hover { color: var(--magenta-light); }
+
+@media (max-width: 640px) {
+    nav { padding: 0.6rem 1rem; }
+    nav ul { gap: 1rem; }
+    nav ul a { font-size: 0.72rem; }
+}
+
+/* ── Hero ── */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 30% 20%, rgba(124, 58, 237, 0.25), transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(217, 70, 182, 0.2), transparent 50%),
+        linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg-grad-bot) 100%);
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 600px; height: 600px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.15), transparent 70%);
+    border-radius: 50%;
+    animation: pulse 6s ease-in-out infinite;
+}
+@keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.8; }
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+}
+.hero-gem {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+    animation: gemFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(167, 139, 250, 0.6));
+}
+@keyframes gemFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--silver) 0%, var(--magenta-light) 50%, var(--purple-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+}
+.hero .subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--magenta-light);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 20px rgba(217, 70, 182, 0.4);
+}
+.hero .tagline {
+    font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+    color: var(--text-dim);
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+}
+.hero .catchphrase {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+.hero .catchphrase .jp {
+    display: block;
+    font-size: 1.4rem;
+    color: var(--magenta-light);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.05em;
+}
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    animation: bounce 2s ease-in-out infinite;
+    cursor: pointer;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ── Sections ── */
+section {
+    position: relative;
+    z-index: 2;
+    padding: 5rem 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--silver), var(--magenta-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+}
+
+/* ── About / Lore ── */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+@media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+.lore-text {
+    line-height: 1.9;
+    color: var(--text-dim);
+    font-size: 1.02rem;
+}
+.lore-text p { margin-bottom: 1.2rem; }
+.lore-text .highlight {
+    color: var(--magenta-light);
+    font-weight: 600;
+}
+.lore-quote {
+    border-left: 3px solid var(--magenta);
+    padding-left: 1.2rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: var(--purple-light);
+    font-size: 1.05rem;
+}
+.card-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card-frame {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow:
+        0 0 40px rgba(124, 58, 237, 0.4),
+        0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(167, 139, 250, 0.3);
+    transform: perspective(800px) rotateY(-5deg);
+    transition: transform 0.5s ease;
+    max-width: 320px;
+}
+.card-frame:hover {
+    transform: perspective(800px) rotateY(0deg) scale(1.03);
+}
+.card-frame img {
+    width: 100%;
+    display: block;
+}
+.card-frame::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    animation: shimmer 4s ease-in-out infinite;
+}
+@keyframes shimmer {
+    0%, 100% { left: -100%; }
+    50% { left: 200%; }
+}
+
+/* ── Stats Grid ── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 3rem;
+}
+.stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--magenta);
+}
+.stat-card .stat-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+.stat-card .stat-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+}
+.stat-card .stat-value {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--magenta-light);
+}
+
+/* ── Personality traits ── */
+.traits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+.trait-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 1.8rem;
+    transition: all 0.3s;
+}
+.trait-card:hover {
+    border-color: var(--magenta);
+    box-shadow: 0 0 25px rgba(217, 70, 182, 0.15);
+    transform: translateY(-3px);
+}
+.trait-card .trait-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.8rem;
+}
+.trait-card h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--silver);
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+}
+.trait-card p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* ── Advent Gen ── */
+.advent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+.gen-member {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: center;
+    transition: all 0.3s;
+}
+.gen-member:hover {
+    border-color: var(--purple-light);
+    transform: scale(1.05);
+}
+.gen-member .gen-emoji {
+    font-size: 1.8rem;
+    margin-bottom: 0.4rem;
+}
+.gen-member .gen-name {
+    font-family: 'Cinzel', serif;
+    color: var(--silver);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.gen-member.self {
+    border-color: var(--magenta);
+    background: rgba(217, 70, 182, 0.15);
+}
+.gen-member.self .gen-name {
+    color: var(--magenta-light);
+}
+
+/* ── Links ── */
+.links-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+.link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--text);
+}
+.link-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(124, 58, 237, 0.3);
+}
+.link-btn.yt:hover     { border-color: #FF0000; color: #FF6B6B; }
+.link-btn.tw:hover     { border-color: #1DA1F2; color: #5BC0F8; }
+.link-btn.twitch:hover { border-color: #9146FF; color: #B685FF; }
+.link-btn.tiktok:hover { border-color: #00F2EA; color: #5BF7F0; }
+.link-btn.official:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── Footer ── */
+footer {
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--card-border);
+    position: relative;
+    z-index: 2;
+}
+footer .footer-gem { font-size: 1.5rem; margin-bottom: 0.5rem; }
+footer a { color: var(--text-dim); text-decoration: none; }
+footer .disclaimer {
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    opacity: 0.7;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+
+/* ── Reveal animation ── */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Divider ── */
+.divider {
+    text-align: center;
+    margin: 2rem 0;
+    color: var(--purple-light);
+    font-size: 1.5rem;
+    letter-spacing: 1rem;
+}
+</style>
+</head>
+<body>
+
+<!-- Sparkle particles -->
+<div class="sparkle-layer" id="sparkleLayer"></div>
+
+<!-- Nav -->
+<nav>
+    <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">💎 Koseki <span>Bijou</span></div>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#stats">Stats</a></li>
+        <li><a href="#personality">Personality</a></li>
+        <li><a href="#advent">Advent</a></li>
+        <li><a href="#links">Links</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" style="max-width:none; padding-top:0;">
+    <div class="hero-content">
+        <div class="hero-gem">💎</div>
+        <h1>Koseki Bijou</h1>
+        <div class="subtitle">古石ビジュ―</div>
+        <div class="catchphrase">
+            <span class="jp">キラキラ、小石！</span>
+            Kira Kira, Koseki!
+        </div>
+        <p class="tagline">
+            "The Jewel of Emotions" — formed from the crystallization of all human emotion,
+            shining with unmatched brilliance through the ages.
+        </p>
+    </div>
+    <div class="scroll-indicator" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">⌄</div>
+</section>
+
+<!-- About / Lore -->
+<section id="about" class="reveal">
+    <h2 class="section-title">The Jewel of Emotions</h2>
+    <p class="section-subtitle">Profile & Lore</p>
+    <div class="about-grid">
+        <div class="lore-text">
+            <div class="lore-quote">"I hope you'll feel my radiance!"</div>
+            <p>
+                Formed from the <span class="highlight">crystallization of all forms of human emotion</span>,
+                Koseki Bijou is "The Jewel of Emotions." Over years and years, emotions of beauty
+                and filth alike have woven into her under immense pressure, resulting in an
+                unmatched brilliance.
+            </p>
+            <p>
+                Her ancient, mystic brilliance caused strife between the masses of the greedy,
+                who fought over ownership of her. This led to her being
+                <span class="highlight">imprisoned in secrecy</span>, far from the reach of humans.
+            </p>
+            <p>
+                It seems as though when she encounters people — and particularly their good
+                emotions — her radiance shines even brighter.
+            </p>
+        </div>
+        <div class="card-display">
+            <div class="card-frame">
+                <img src="bijou-card.jpeg" alt="Koseki Bijou collectible card — Arcade outfit, EXPO25">
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- Stats -->
+<section id="stats" class="reveal">
+    <h2 class="section-title">Quick Facts</h2>
+    <p class="section-subtitle">At a Glance</p>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🎨</div>
+            <div class="stat-label">Designer</div>
+            <div class="stat-value">Kitada Mo</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-label">Debut</div>
+            <div class="stat-value">Jul 30, 2023</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🎂</div>
+            <div class="stat-label">Birthday</div>
+            <div class="stat-value">April 14</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📏</div>
+            <div class="stat-label">Height</div>
+            <div class="stat-value">140 cm</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">♈</div>
+            <div class="stat-label">Zodiac</div>
+            <div class="stat-value">Aries</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🗿</div>
+            <div class="stat-label">Fan Name</div>
+            <div class="stat-value">Pebbles</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🏛️</div>
+            <div class="stat-label">Affiliation</div>
+            <div class="stat-value">hololive EN</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🎭</div>
+            <div class="stat-label">Generation</div>
+            <div class="stat-value">Advent (3rd)</div>
+        </div>
+    </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- Personality -->
+<section id="personality" class="reveal">
+    <h2 class="section-title">Personality</h2>
+    <p class="section-subtitle">Who is Biboo?</p>
+    <div class="traits-grid">
+        <div class="trait-card">
+            <div class="trait-icon">✨</div>
+            <h3>Bubbly & Bright</h3>
+            <p>Friendly and easily excited, Bijou — affectionately known as "Biboo" — brings infectious energy to every stream with her childlike antics and cheerful disposition.</p>
+        </div>
+        <div class="trait-card">
+            <div class="trait-icon">🎮</div>
+            <h3>Gaming Prodigy</h3>
+            <p>An exceptional RPG and action game player who constantly creates challenge runs to make already-cleared games even harder. She even modded Undertale for her hololive audition!</p>
+        </div>
+        <div class="trait-card">
+            <div class="trait-icon">🤫</div>
+            <h3>Seiso (Pure)</h3>
+            <p>One of the most "seiso" members of hololive EN. She refuses to swear on stream, literally saying "beep" instead — even when reading profanity from games.</p>
+        </div>
+        <div class="trait-card">
+            <div class="trait-icon">🧘</div>
+            <h3>Unshakeable Calm</h3>
+            <p>Remarkably composed even in the face of game challenges that would leave most streamers infuriated. She simply says "dang it!" and moves on.</p>
+        </div>
+        <div class="trait-card">
+            <div class="trait-icon">💕</div>
+            <h3>Mom Collector</h3>
+            <p>Famous for using her cuteness to convince other hololive members to become her "mom." A playful running gag that endeared her to fans and colleagues alike.</p>
+        </div>
+        <div class="trait-card">
+            <div class="stat-icon">😂</div>
+            <h3>Gen Alpha Memes</h3>
+            <p>Possesses an encyclopedic knowledge of Gen Alpha memes, frequently leaving her slightly-older genmates baffled and amused in equal measure.</p>
+        </div>
+    </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- Advent Generation -->
+<section id="advent" class="reveal">
+    <h2 class="section-title">hololive English -Advent-</h2>
+    <p class="section-subtitle">Third Generation · Debuted July 2023</p>
+    <div class="advent-grid">
+        <div class="gen-member self">
+            <div class="gen-emoji">💎</div>
+            <div class="gen-name">Koseki Bijou</div>
+        </div>
+        <div class="gen-member">
+            <div class="gen-emoji">📚</div>
+            <div class="gen-name">Shiori Novella</div>
+        </div>
+        <div class="gen-member">
+            <div class="gen-emoji">🐦‍⬛</div>
+            <div class="gen-name">Nerissa Ravencroft</div>
+        </div>
+        <div class="gen-member">
+            <div class="gen-emoji">🐕</div>
+            <div class="gen-name">Fuwawa Abyssgard</div>
+        </div>
+        <div class="gen-member">
+            <div class="gen-emoji">🐾</div>
+            <div class="gen-name">Mococo Abyssgard</div>
+        </div>
+    </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- Links -->
+<section id="links" class="reveal">
+    <h2 class="section-title">Official Links</h2>
+    <p class="section-subtitle">Follow the Jewel</p>
+    <div class="links-grid">
+        <a href="https://www.youtube.com/@KosekiBijou" target="_blank" rel="noopener" class="link-btn yt">▶ YouTube</a>
+        <a href="https://twitter.com/kosekibijou" target="_blank" rel="noopener" class="link-btn tw">𝕏 Twitter</a>
+        <a href="https://www.twitch.tv/kosekibijou" target="_blank" rel="noopener" class="link-btn twitch">🎮 Twitch</a>
+        <a href="https://www.tiktok.com/@kosekibijou" target="_blank" rel="noopener" class="link-btn tiktok">🎵 TikTok</a>
+        <a href="https://hololive.hololivepro.com/en/talents/koseki-bijou/" target="_blank" rel="noopener" class="link-btn official">🏛️ hololive Official</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-gem">💎</div>
+    <p>Koseki Bijou — The Jewel of Emotions</p>
+    <p>Kira Kira, Koseki! ✨</p>
+    <p class="disclaimer">
+        Fan-made tribute site. Koseki Bijou and all related properties belong to
+        <a href="https://hololive.hololivepro.com" target="_blank" rel="noopener">hololive production</a>.
+        This is an unofficial fan project, not affiliated with or endorsed by hololive.
+    </p>
+</footer>
+
+<script>
+// Generate sparkles
+(function() {
+    const layer = document.getElementById('sparkleLayer');
+    const count = 40;
+    for (let i = 0; i < count; i++) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.top = Math.random() * 100 + '%';
+        s.style.setProperty('--dur', (3 + Math.random() * 4) + 's');
+        s.style.setProperty('--delay', Math.random() * 5 + 's');
+        const size = 2 + Math.random() * 4;
+        s.style.width = size + 'px';
+        s.style.height = size + 'px';
+        // Randomize sparkle color
+        const colors = ['#E2E8F0', '#A78BFA', '#F472D6', '#FBBF24'];
+        const c = colors[Math.floor(Math.random() * colors.length)];
+        s.style.background = c;
+        s.style.boxShadow = `0 0 6px ${c}, 0 0 12px ${c}`;
+        layer.appendChild(s);
+    }
+})();
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
